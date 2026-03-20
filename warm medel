@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8" />
+<title>Warm Mebel - Тавилгын захиалга</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background-color: #f5f5f5;
+  }
+  header {
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    text-align: center;
+  }
+  nav {
+    background-color: #555;
+    padding: 10px;
+    text-align: center;
+  }
+  nav ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  nav ul.menu > li {
+    position: relative;
+    display: inline-block;
+    margin-right: 20px;
+  }
+  nav ul.menu li ul.submenu {
+    display: none;
+    position: absolute;
+    background: #555;
+    padding: 10px;
+    top: 100%;
+    left: 0;
+    border-radius: 6px;
+  }
+  nav ul.menu li:hover > ul.submenu {
+    display: block;
+  }
+  nav ul.menu li a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+    display: block;
+    cursor: pointer;
+  }
+  nav ul.menu li ul.submenu li a:hover {
+    background-color: #333;
+  }
+  .container {
+    padding: 20px;
+  }
+  .category-content {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 600px;
+  }
+  .category-content img {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .product {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Warm Mebel - Тавилгын үйлдвэр</h1>
+</header>
+
+<nav>
+  <ul class="menu">
+    <li>
+      <a>Тавилга захиалга</a>
+      <ul class="submenu">
+        <li><a>Байр</a></li>
+        <li>
+          <a>Байшин</a>
+          <ul class="submenu">
+            <li><a onclick="showCategory('galtogoo')">Гал тогоо</a></li>
+            <li><a onclick="showCategory('tv_stend')">ТВ стенд</a></li>
+            <li><a onclick="showCategory('shkap')">Шкаф</a></li>
+            <li><a onclick="showCategory('ulduun_olguur')">Үүдний өлгүүр</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a onclick="showPage('about')">Үйлдвэрийн танилцуулга</a></li>
+    <li><a>Холбоо барих</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <!-- Category content (зургууд гарч ирэх хэсэг) -->
+  <div id="category-content" class="category-content">
+    <p>Төрөл сонгоно уу</p>
+  </div>
+
+  <!-- Үйлдвэрийн танилцуулга -->
+  <div id="about" style="display:none;">
+    <h2>Үйлдвэрийн танилцуулга</h2>
+    <p>
+      Манай Warm Mebel захиалгат тавилгын үйлдвэр нь 2022 оноос үйл ажиллагаа явуулж эхэлсэн бөгөөд 
+      Байр байшин, АОС, оффис албан байгууллага, монгол гэр, карказан гэр зэрэг ECO CRAFT брэндийн 
+      е0, е1 стандартын маш сайн чанарын хавтангаар бүх төрлийн тавилгыг хүссэн хэмжээ загвараар хийж гүйцэтгэдэг.
+    </p>
+  </div>
+
+</div>
+
+<script>
+function showCategory(type) {
+  const content = document.getElementById('category-content');
+  let html = '';
+
+  switch(type) {
+    case 'galtogoo':
+      html = `
+        <h3>Гал тогоо</h3>
+        <img src="https://images.unsplash.com/photo-1598300059940-5f0559a77a7e?auto=format&fit=crop&w=600&q=80" alt="Гал тогоо" />
+        <p>Орчин үеийн загвар бүхий гал тогооны тавилга.</p>
+      `;
+      break;
+    case 'tv_stend':
+      html = `
+        <h3>ТВ стенд</h3>
+        <img src="https://via.placeholder.com/300x200?text=ТВ+стенд" alt="ТВ стенд" />
+        <p>ТВ стендийн тавилга.</p>
+      `;
+      break;
+    case 'shkap':
+      html = `
+        <h3>Шкаф</h3>
+        <img src="https://via.placeholder.com/300x200?text=Шкаф" alt="Шкаф" />
+        <p>Шкафын тавилга.</p>
+      `;
+      break;
+    case 'ulduun_olguur':
+      html = `
+        <h3>Үүдний өлгүүр</h3>
+        <img src="https://via.placeholder.com/300x200?text=Үүдний+өлгүүр" alt="Үүдний өлгүүр" />
+        <p>Үүдний өлгүүрийн тавилга.</p>
+      `;
+      break;
+    default:
+      html = '<p>Төрөл сонгоно уу</p>';
+  }
+
+  content.innerHTML = html;
+}
+
+function showPage(page) {
+  document.getElementById('category-content').style.display = (page === 'category') ? 'block' : 'block';
+  document.getElementById('about').style.display = (page === 'about') ? 'block' : 'none';
+}
+</script>
+
+</body>
+</html>
